@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* ---------- LearnAble design tokens ---------- */
+:root {
+  --cream: #fff8ef;       /* page background */
+  --surface: #ffffff;     /* cards */
+  --ink: #2b2a33;         /* primary text */
+  --muted: #655e70;       /* secondary text (5.9:1 on cream) */
+  --line: #eadfcf;        /* borders */
+  --orange: #f28c28;      /* primary: warm orange (ink text on it: 5.8:1) */
+  --orange-deep: #b04c08; /* orange as text/links (5.1:1 on cream) */
+  --orange-soft: #ffe6cc;
+  --green: #7fcfa4;       /* secondary: soft green (ink on it: 7.7:1) */
+  --green-deep: #2e7a55;  /* success text (4.9:1 on cream) */
+  --green-soft: #ddf3e6;
+  --sun: #ffd66b;         /* accent yellow */
+  --sun-soft: #fff1c7;
+  --sky: #a9daf5;         /* accent light blue */
+  --sky-soft: #e3f3fc;
+  --focus: #1b6ec2;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-orange: var(--orange);
+  --color-orange-deep: var(--orange-deep);
+  --color-orange-soft: var(--orange-soft);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-green-soft: var(--green-soft);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+  --font-emoji: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+
+  --radius-card: 1.5rem;
+  --radius-xl2: 2rem;
+  --shadow-soft: 0 2px 0 rgb(43 42 51 / 0.06), 0 8px 24px rgb(43 42 51 / 0.06);
+  --shadow-press: 0 4px 0 rgb(43 42 51 / 0.18);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px base: large, readable */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; line-height: 1.15; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 0.75rem; }
+  ::selection { background: var(--sun); color: var(--ink); }
+}
+
+/* Emoji pictures render with one colour emoji font on every device. */
+.pic { font-family: var(--font-emoji); line-height: 1; }
+
+/* Gentle feedback motion; turned off under reduced motion. */
+@keyframes pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 30% { transform: translateX(-4px); } 60% { transform: translateX(4px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.anim-pop { animation: pop 0.45s var(--ease-bounce) both; }
+.anim-nudge { animation: nudge 0.4s ease-in-out both; }
+.anim-rise { animation: rise 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
