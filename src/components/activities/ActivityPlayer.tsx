@@ -244,11 +244,11 @@ function ChoiceGame({ activity, say, repeat, onDone }: { activity: ChoiceActivit
               aria-disabled={solved || isWrong}
               className={cn(
                 "relative flex aspect-square min-h-24 flex-col items-center justify-center rounded-[var(--radius-card)] border-4 bg-surface shadow-[var(--shadow-press)] transition-transform active:translate-y-0.5",
-                isRight ? "anim-pop border-green-deep bg-green-soft" : isWrong ? "anim-nudge border-line bg-cream opacity-50" : "border-line hover:border-orange",
+                isRight ? "anim-pop border-green-deep bg-green-soft" : isWrong ? "anim-nudge border-line bg-cream" : "border-line hover:border-orange",
               )}
             >
-              {o.pic && <Pic emoji={o.pic} className="text-5xl sm:text-6xl" />}
-              {o.label && <span className="font-display text-5xl font-black sm:text-6xl">{o.label}</span>}
+              {o.pic && <Pic emoji={o.pic} className={cn("text-5xl sm:text-6xl", isWrong && "opacity-40")} />}
+              {o.label && <span className={cn("font-display text-5xl font-black sm:text-6xl", isWrong && "opacity-40")}>{o.label}</span>}
               {isRight && <span className="absolute right-2 top-2 grid size-9 place-items-center rounded-full bg-green-deep text-cream"><Check aria-hidden className="size-6" strokeWidth={3} /></span>}
               {isWrong && <span className="absolute right-2 top-2 text-sm font-semibold text-muted">try another</span>}
             </button>
@@ -280,7 +280,7 @@ function StimulusView({ show, say }: { show: Stimulus; say: (t: string, force?: 
           <li aria-label="What comes next?" className="grid size-14 place-items-center rounded-2xl border-4 border-dashed border-orange font-display text-3xl font-black text-orange-deep sm:size-16">?</li>
         </ol>
       ) : show.count ? (
-        <div aria-label={`${show.count} pictures to count`} className="grid max-w-md grid-cols-5 gap-2 rounded-[var(--radius-card)] bg-surface p-4 shadow-[var(--shadow-soft)]">
+        <div role="img" aria-label={`${show.count} pictures to count`} className="flex max-w-sm flex-wrap justify-center gap-2 rounded-[var(--radius-card)] bg-surface p-4 shadow-[var(--shadow-soft)]">
           {Array.from({ length: show.count }, (_, i) => <Pic key={i} emoji={show.pic ?? "⭐"} className="text-4xl sm:text-5xl" />)}
         </div>
       ) : show.text ? (

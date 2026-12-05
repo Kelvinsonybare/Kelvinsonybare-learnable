@@ -11,7 +11,7 @@
   --orange-deep: #b04c08; /* orange as text/links (5.1:1 on cream) */
   --orange-soft: #ffe6cc;
   --green: #7fcfa4;       /* secondary: soft green (ink on it: 7.7:1) */
-  --green-deep: #2e7a55;  /* success text (4.9:1 on cream) */
+  --green-deep: #276b4a;  /* success text (6.3:1 on cream, 5.6:1 on green-soft) */
   --green-soft: #ddf3e6;
   --sun: #ffd66b;         /* accent yellow */
   --sun-soft: #fff1c7;
@@ -39,7 +39,7 @@
 
   --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
   --font-sans: var(--font-lexend), system-ui, sans-serif;
-  --font-emoji: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Android Emoji", sans-serif;
 
   --radius-card: 1.5rem;
   --radius-xl2: 2rem;
@@ -63,7 +63,7 @@
   ::selection { background: var(--sun); color: var(--ink); }
 }
 
-/* Emoji pictures render with one colour emoji font on every device. */
+/* Pictures use the colour emoji built into every phone: no download, works offline. */
 .pic { font-family: var(--font-emoji); line-height: 1; }
 
 /* Gentle feedback motion; turned off under reduced motion. */

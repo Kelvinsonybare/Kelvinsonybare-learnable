@@ -67,7 +67,7 @@ export default function Home() {
                   <Pic emoji={CATEGORY_INFO[c].icon} className="text-5xl" />
                   <h3 className="mt-3 text-2xl font-black">{CATEGORY_INFO[c].name}</h3>
                   <p className="mt-1">{CATEGORY_INFO[c].blurb}</p>
-                  <Link href={`/try/${TRY_IDS[CATEGORIES.indexOf(c)]}`} className="mt-3 inline-block font-semibold text-orange-deep underline underline-offset-4 after:absolute after:inset-0">Try one</Link>
+                  <Link href={`/try/${TRY_IDS[CATEGORIES.indexOf(c)]}`} className="mt-3 inline-block font-semibold underline underline-offset-4 after:absolute after:inset-0">Try one</Link>
                 </li>
               ))}
             </ul>

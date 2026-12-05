@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ServiceWorker } from "@/components/ServiceWorker";
-import "@fontsource/noto-color-emoji"; // one consistent picture style on every device
 import "@/styles/globals.css";
 
 const nunito = localFont({

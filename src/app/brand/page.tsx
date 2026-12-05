@@ -16,7 +16,7 @@ const colours = [
   { name: "Light Blue", hex: "#A9DAF5", role: "Audio, listening", text: "Ink text on it: 9.5:1", swatch: "bg-sky" },
   { name: "Ink", hex: "#2B2A33", role: "Text", text: "Softer than black", swatch: "bg-ink" },
   { name: "Deep Orange", hex: "#B04C08", role: "Orange as text or links", text: "On off-white: 5.1:1", swatch: "bg-orange-deep" },
-  { name: "Deep Green", hex: "#2E7A55", role: "Success text, ticks", text: "On off-white: 4.9:1", swatch: "bg-green-deep" },
+  { name: "Deep Green", hex: "#276B4A", role: "Success text, ticks", text: "On off-white: 6.3:1", swatch: "bg-green-deep" },
 ];
 
 const voice = [
@@ -122,7 +122,7 @@ export default function BrandPage() {
         </div>
       </Section>
 
-      <Section id="pictures" n="06" title="Pictures" intro="One colour picture style everywhere (Noto Color Emoji, bundled with the app), so an apple looks the same on every phone. Pictures are large, centred and always named aloud.">
+      <Section id="pictures" n="06" title="Pictures" intro="Pictures use the colour emoji already built into every phone and tablet, so they appear instantly, even offline, and feel familiar to children. They are large, centred and always named aloud.">
         <div className="flex flex-wrap gap-4 rounded-[var(--radius-card)] bg-surface p-8 text-6xl shadow-[var(--shadow-soft)]">
           {["🍎", "🐶", "☀️", "🚌", "🔺", "🐟", "🌳", "🎈", "🐢", "🌈"].map((e) => <Pic key={e} emoji={e} />)}
         </div>
@@ -133,7 +133,7 @@ export default function BrandPage() {
         <div className="mt-6 grid max-w-xl grid-cols-3 gap-4">
           <div className="text-center"><div className="grid aspect-square place-items-center rounded-[var(--radius-card)] border-4 border-line bg-surface text-5xl shadow-[var(--shadow-press)]"><Pic emoji="🍎" /></div><p className="mt-2 text-sm">Answer</p></div>
           <div className="text-center"><div className="relative grid aspect-square place-items-center rounded-[var(--radius-card)] border-4 border-green-deep bg-green-soft text-5xl"><Pic emoji="🍎" /><span className="absolute right-2 top-2 grid size-8 place-items-center rounded-full bg-green-deep text-cream"><Check aria-hidden className="size-5" strokeWidth={3} /></span></div><p className="mt-2 text-sm">Correct: tick + words</p></div>
-          <div className="text-center"><div className="relative grid aspect-square place-items-center rounded-[var(--radius-card)] border-4 border-line bg-cream text-5xl opacity-50"><Pic emoji="⚽" /><span className="absolute right-2 top-1 text-xs font-semibold">try another</span></div><p className="mt-2 text-sm">Try again: soft, no red</p></div>
+          <div className="text-center"><div className="relative grid aspect-square place-items-center rounded-[var(--radius-card)] border-4 border-line bg-cream text-5xl"><Pic emoji="⚽" className="opacity-40" /><span className="absolute right-2 top-1 text-xs font-semibold text-muted">try another</span></div><p className="mt-2 text-sm">Try again: soft, no red</p></div>
         </div>
       </Section>
 

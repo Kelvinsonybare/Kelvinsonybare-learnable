@@ -18,9 +18,9 @@ export function Sunny({ mood = "happy", title, ...rest }: SunnyProps) {
     <svg viewBox="0 0 120 120" role={title ? "img" : undefined} aria-hidden={title ? undefined : true} {...rest}>
       {title && <title>{title}</title>}
       {/* sprout */}
-      <path d="M60 30 C60 22 60 18 60 12" stroke="#2E7A55" strokeWidth="5" strokeLinecap="round" fill="none" />
-      <path d="M60 18 C48 6 34 10 34 18 C42 26 54 24 60 18 Z" fill="#7FCFA4" stroke="#2E7A55" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M60 14 C72 2 88 6 88 14 C80 22 66 20 60 14 Z" fill="#7FCFA4" stroke="#2E7A55" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M60 30 C60 22 60 18 60 12" stroke="#276B4A" strokeWidth="5" strokeLinecap="round" fill="none" />
+      <path d="M60 18 C48 6 34 10 34 18 C42 26 54 24 60 18 Z" fill="#7FCFA4" stroke="#276B4A" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M60 14 C72 2 88 6 88 14 C80 22 66 20 60 14 Z" fill="#7FCFA4" stroke="#276B4A" strokeWidth="3" strokeLinejoin="round" />
       {/* face */}
       <circle cx="60" cy="72" r="42" fill="#F28C28" />
       <circle cx="60" cy="72" r="42" fill="none" stroke="#B04C08" strokeOpacity="0.25" strokeWidth="3" />

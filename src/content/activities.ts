@@ -17,7 +17,7 @@ function startsWith(letter: string, right: Option, wrongs: Option[], word: strin
     options: [right, ...wrongs],
     answer: right.id,
     explain: `Yes! ${word} starts with ${letter}.`,
-    hint: `Listen: ${letter} says “${letter.toLowerCase()}”. Try again.`,
+    hint: `Say each picture slowly and listen for the first sound. Try again.`,
   };
 }
 
