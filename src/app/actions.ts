@@ -36,7 +36,8 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   if (password.length < 8) return { error: "Please choose a password with at least 8 characters." };
   if (form.get("adult") !== "on") return { error: "Please confirm you are a parent, guardian or teacher aged 18 or over." };
 
-  const origin = process.env.NEXT_PUBLIC_SITE_URL ?? (await headers()).get("origin") ?? "";
+  // Prefer the address the person is actually using, so every deployment links back to itself.
+  const origin = (await headers()).get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "";
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,

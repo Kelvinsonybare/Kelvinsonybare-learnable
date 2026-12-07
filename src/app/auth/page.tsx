@@ -10,8 +10,8 @@ import { AuthForm } from "./AuthForm";
 
 export const metadata: Metadata = { title: "Parent and teacher sign in" };
 
-export default async function AuthPage({ searchParams }: { searchParams: Promise<{ mode?: string; next?: string }> }) {
-  const { mode, next = "/parent/dashboard" } = await searchParams;
+export default async function AuthPage({ searchParams }: { searchParams: Promise<{ mode?: string; next?: string; confirmed?: string; link?: string }> }) {
+  const { mode, next = "/parent/dashboard", confirmed, link } = await searchParams;
   if (!isSupabaseConfigured) return <main className="px-4 py-16"><SetupNotice /></main>;
   if (await getUser()) redirect(next.startsWith("/") ? next : "/parent/dashboard");
   const signup = mode === "signup";
@@ -24,6 +24,12 @@ export default async function AuthPage({ searchParams }: { searchParams: Promise
         <p className="mt-2 text-center text-muted">
           {signup ? "Accounts are for parents, guardians and teachers. Children never need an email." : "Sign in to see your children's learning."}
         </p>
+        {confirmed && !signup && (
+          <p role="status" className="mt-5 rounded-2xl bg-green-soft p-4 text-center font-semibold text-green-deep">Your email is confirmed. Please sign in.</p>
+        )}
+        {link === "expired" && (
+          <p role="alert" className="mt-5 rounded-2xl bg-orange-soft p-4 text-center font-semibold">That confirmation link has expired or was already used. Try signing in, or create your account again.</p>
+        )}
         <div className="mt-6"><AuthForm mode={signup ? "signup" : "signin"} next={next} /></div>
       </div>
       <p className="mt-6 text-center text-sm text-muted"><Link href="/privacy" className="underline underline-offset-4">How we protect children's data</Link></p>
