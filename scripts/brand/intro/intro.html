@@ -1,0 +1,146 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Nunito;font-weight:900;src:url("file:///home/user/learnable/node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2")}
+@font-face{font-family:Lexend;font-weight:500;src:url("file:///home/user/learnable/node_modules/@fontsource/lexend/files/lexend-latin-500-normal.woff2")}
+@font-face{font-family:Poppins;font-weight:600;src:url("node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2")}
+@font-face{font-family:Poppins;font-weight:500;src:url("node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2")}
+html,body{margin:0;overflow:hidden}
+svg{display:block}
+.fb{transform-box:fill-box}
+</style>
+<script src="paths.js"></script>
+</head><body>
+<svg id="v" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const P = Object.fromEntries(location.hash.slice(1).split("&").map(s => s.split("=")));
+const W = +P.w, H = +P.h, BRAND = P.brand, portrait = H > W;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("v");
+svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+const el = (tag, attrs = {}, parent = svg, html) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; parent.appendChild(e); return e; };
+const anims = [];
+// Every animation is created paused; seek(t) sets the clock so frames render deterministically.
+const A = (node, keyframes, start, duration, easing = "linear", origin) => {
+  if (origin) { node.style.transformBox = origin.box || "fill-box"; node.style.transformOrigin = origin.o; }
+  const a = node.animate(keyframes, { delay: start, duration, easing, fill: "both" }); a.pause(); anims.push(a); return a;
+};
+window.seek = t => anims.forEach(a => (a.currentTime = t));
+const centre = (group, nodes) => {
+  let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
+  for (const n of nodes) { const r = n.getBoundingClientRect(); x1 = Math.min(x1, r.left); y1 = Math.min(y1, r.top); x2 = Math.max(x2, r.right); y2 = Math.max(y2, r.bottom); }
+  group.setAttribute("transform", `translate(${(W - (x1 + x2)) / 2} ${(H - (y1 + y2)) / 2})`);
+};
+const EASE_OUT = "cubic-bezier(.22,1,.36,1)";
+
+if (BRAND === "learnable") {
+  window.TOTAL = 4600;
+  el("rect", { width: W, height: H, fill: "#FFF8EF" });
+  // soft sun behind Sunny
+  const discR = portrait ? 330 : 300;
+  const content = el("g");
+  const disc = el("circle", { r: discR, fill: "#FFD66B", opacity: .35 }, content);
+  const logo = el("g", {}, content);
+  const sunnyOuter = el("g", {}, logo), sunny = el("g", {}, sunnyOuter);
+  const sprout = el("g", {}, sunny), face = el("g", {}, sunny);
+  const tmp = el("g", {}, svg, LA_SUNNY);
+  const stem = tmp.querySelector(".stem"), leaves = tmp.querySelector(".leaves");
+  sprout.append(stem, leaves);
+  face.append(...tmp.childNodes); tmp.remove();
+  const moods = {};
+  for (const m of ["happy", "cheer"]) moods[m] = el("g", { opacity: m === "happy" ? 1 : 0 }, face, LA_FACES[m]);
+  const wordOuter = el("g", {}, logo), word = el("g", {}, wordOuter);
+  const learnG = el("g", {}, word), ableG = el("g", {}, word);
+  el("path", { d: LA_WORD.learn, fill: "#2B2A33" }, learnG);
+  el("path", { d: LA_WORD.able, fill: "#276B4A" }, ableG);
+  const tag = el("text", { "text-anchor": "middle", fill: "#655E70", "font-family": "Lexend", "font-weight": 500 }, content);
+  tag.textContent = "Every child can learn. At their own pace.";
+
+  // Layout
+  const wb = word.getBBox();
+  if (!portrait) {
+    const s = 1120 / 514, x0 = (W - 514 * s) / 2 - 14 * s, y0 = H / 2 - 60 * s - 40;
+    logo.setAttribute("transform", `translate(${x0} ${y0}) scale(${s})`);
+    disc.setAttribute("cx", x0 + 60 * s); disc.setAttribute("cy", y0 + 72 * s); disc.setAttribute("r", 66 * s);
+    tag.setAttribute("x", W / 2); tag.setAttribute("y", y0 + 120 * s + 84); tag.setAttribute("font-size", 40);
+  } else {
+    const ss = 3.7, sx = W / 2 - 60 * ss, sy = 170;
+    sunnyOuter.setAttribute("transform", `translate(${sx} ${sy}) scale(${ss})`);
+    disc.setAttribute("cx", W / 2); disc.setAttribute("cy", sy + 72 * ss); disc.setAttribute("r", 66 * ss);
+    const ws = 800 / wb.width;
+    wordOuter.setAttribute("transform", `translate(${W / 2 - (wb.x + wb.width / 2) * ws} ${sy + 128 * ss - wb.y * ws}) scale(${ws})`);
+    tag.setAttribute("x", W / 2); tag.setAttribute("y", sy + 128 * ss + wb.height * ws + 110); tag.setAttribute("font-size", 42);
+  }
+  centre(content, [logo, tag]);
+
+  // Timeline: one element at a time, travel <= 12px equivalent, scale <= 1.08, nothing loops.
+  A(disc, [{ opacity: 0, transform: "scale(.96)" }, { opacity: .35, transform: "scale(1)" }], 0, 600, EASE_OUT, { o: "center" });
+  A(face, [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }], 250, 350, EASE_OUT);
+  stem.setAttribute("pathLength", 1); stem.setAttribute("stroke-dasharray", 1);
+  A(stem, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 620, 260, "cubic-bezier(.4,0,.2,1)");
+  const [leafL, leafR] = leaves.querySelectorAll("path");
+  A(leafL, [{ transform: "scale(0)" }, { transform: "scale(1.08)", offset: .6 }, { transform: "scale(1)" }], 860, 300, EASE_OUT, { box: "view-box", o: "60px 18px" });
+  A(leafR, [{ transform: "scale(0)" }, { transform: "scale(1.08)", offset: .6 }, { transform: "scale(1)" }], 980, 300, EASE_OUT, { box: "view-box", o: "60px 14px" });
+  A(learnG, [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }], 1350, 350, EASE_OUT);
+  A(ableG, [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }], 1500, 350, EASE_OUT);
+  // Sunny reacts: crossfade to cheer with a 4px bob, sprout waves once, then back to happy.
+  A(moods.happy, [{ opacity: 1 }, { opacity: 0 }], 2050, 250, "ease-out");
+  A(moods.cheer, [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "ease-out");
+  A(sunny, [{ transform: "none" }, { transform: "translateY(-3px)", offset: .45 }, { transform: "none" }], 2050, 250, "ease-out");
+  A(leaves, [{ transform: "rotate(0)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(5deg)", offset: .5 }, { transform: "rotate(-3deg)", offset: .75 }, { transform: "rotate(0)" }], 2150, 1200, "ease-in-out", { box: "view-box", o: "60px 30px" });
+  A(tag, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], 2500, 350, EASE_OUT);
+  // The cheer anim objects above end at cheer; return to the logo's happy face.
+  A(moods.cheer, [{ opacity: 1 }, { opacity: 0 }], 3550, 250, "ease-out").effect.updateTiming({ fill: "forwards" });
+  A(moods.happy, [{ opacity: 0 }, { opacity: 1 }], 3550, 250, "ease-out").effect.updateTiming({ fill: "forwards" });
+}
+
+if (BRAND === "safeng") {
+  window.TOTAL = 4200;
+  el("rect", { width: W, height: H, fill: "#0B4D2A" });
+  const defs = el("defs");
+  defs.innerHTML = `<pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" fill="none" stroke="#86EFAC" stroke-opacity=".1"/></pattern>`;
+  const grid = el("rect", { width: W, height: H, fill: "url(#grid)" });
+  const content = el("g");
+  const logo = el("g", {}, content);
+  // ripple, drawn in logo space so it spreads from the pin
+  const ripple = el("g", {}, logo);
+  for (let i = 0; i < 7; i++) el("circle", { cx: 408, cy: 230, r: 40 + i * 34, fill: "none", stroke: "#F87171", "stroke-width": 1.4 }, ripple);
+  defs.innerHTML += `<mask id="ck" maskUnits="userSpaceOnUse" x="330" y="140" width="180" height="190"><path id="ckm" d="M378 211 L397 233 L440 196" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="1" stroke-dasharray="1"/></mask>`;
+  const body = el("g", {}, logo);
+  el("path", { d: SN_S.pinOuter, fill: "#FFFFFF" }, body);
+  el("path", { d: SN_S.check, fill: "#0B4D2A", mask: "url(#ck)" }, body);
+  const badge = el("path", { d: SN_S.badge, fill: "#F87171" }, logo);
+  const arc = el("path", { d: SN_S.arc, fill: "#F87171" }, logo);
+  const safe = el("path", { d: SN_S.safe, fill: "#FFFFFF" }, logo);
+  const ng = el("path", { d: SN_S.ng, fill: "#86EFAC" }, logo);
+  const tag = el("text", { "text-anchor": "middle", fill: "#FFFFFF", "font-family": "Poppins", "font-weight": 600 }, content);
+  tag.textContent = "A safer Nigeria is a stronger Nigeria.";
+  const sub = el("text", { "text-anchor": "middle", fill: "#86EFAC", "font-family": "Poppins", "font-weight": 500, "letter-spacing": "0.22em" }, content);
+  sub.textContent = "PEOPLE · COMMUNITIES · SAFETY · TOGETHER";
+
+  // Layout: stacked lock-up, bbox x 261..580, y 157..397
+  const s = portrait ? 2.25 : 1.75, lw = 319 * s, lh = 240 * s;
+  const x0 = (W - lw) / 2 - 261 * s, y0 = portrait ? 300 - 157 * s : H / 2 - lh / 2 - 90 - 157 * s;
+  logo.setAttribute("transform", `translate(${x0} ${y0}) scale(${s})`);
+  const ty = y0 + 397 * s + (portrait ? 130 : 100);
+  tag.setAttribute("x", W / 2); tag.setAttribute("y", ty); tag.setAttribute("font-size", portrait ? 46 : 44);
+  sub.setAttribute("x", W / 2); sub.setAttribute("y", ty + (portrait ? 72 : 62)); sub.setAttribute("font-size", portrait ? 22 : 20);
+  ripple.style.display = "none"; centre(content, [body, safe, ng, badge, arc, tag, sub].map(n => n)); ripple.style.display = "";
+
+  // Timeline: the brand's confirm sequence (pin 300, check 150, badge 250, arc 100 = 800 ms), then the name.
+  const DROP = "cubic-bezier(.2,.9,.3,1)";
+  A(grid, [{ opacity: 0 }, { opacity: 1 }], 0, 500, "ease-out");
+  const T0 = 350;
+  A(body, [{ opacity: 0, transform: "translateY(-7px) scale(.96)" }, { opacity: 1, transform: "none" }], T0, 300, DROP, { o: "50% 100%" });
+  A(document.getElementById("ckm"), [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], T0 + 300, 150, "cubic-bezier(.4,0,.2,1)");
+  A(badge, [{ transform: "scale(0)" }, { transform: "scale(1.12)", offset: .6 }, { transform: "scale(1)" }], T0 + 450, 250, DROP, { o: "center" });
+  A(arc, [{ opacity: 0, transform: "translateX(-3px)" }, { opacity: 1, transform: "none" }], T0 + 700, 100, "ease-out");
+  A(ripple, [{ opacity: 0, transform: "scale(.4)" }, { opacity: .1, offset: .3 }, { opacity: .1, transform: "scale(1)" }], T0 + 450, 1600, "ease-out", { box: "view-box", o: "408px 230px" });
+  A(safe, [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }], T0 + 950, 350, DROP);
+  A(ng, [{ opacity: 0, transform: "translateY(7px)" }, { opacity: 1, transform: "none" }], T0 + 1100, 350, DROP);
+  A(tag, [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], T0 + 1600, 350, DROP);
+  A(sub, [{ opacity: 0 }, { opacity: 1 }], T0 + 1850, 300, "ease-out");
+}
+window.ready = document.fonts.ready.then(() => true);
+</script>
+</body></html>
