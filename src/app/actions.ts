@@ -44,9 +44,38 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
     password,
     options: { emailRedirectTo: `${origin}/auth/callback` },
   });
-  if (error) return { error: error.message.includes("registered") ? "An account with this email already exists. Try signing in." : "We couldn't create your account. Please try again." };
+  if (error) {
+    if (error.message.includes("registered")) return { error: "An account with this email already exists. Try signing in." };
+    if (error.code === "over_email_send_rate_limit" || /rate limit/i.test(error.message)) return { error: "We're sending a lot of emails right now. Please try again in a few minutes." };
+    return { error: "We couldn't create your account. Please try again." };
+  }
   if (!data.session) return { message: "Check your email to confirm your account, then sign in." };
   redirect("/parent/children?new=1");
+}
+
+/** Sends a password reset link. Always answers the same way, so it never reveals whether an account exists. */
+export async function requestPasswordReset(_: FormState, form: FormData): Promise<FormState> {
+  const email = clean(form.get("email"));
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) return { error: "Please enter a valid email address." };
+  const origin = (await headers()).get("origin") || process.env.NEXT_PUBLIC_SITE_URL || "";
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${origin}/auth/callback?next=/auth/reset` });
+  if (error && (error.code === "over_email_send_rate_limit" || /rate|security purposes/i.test(error.message))) return { error: "Too many requests. Please wait a few minutes and try again." };
+  return { message: "If an account uses that email, we've sent a link to reset the password. It works once and expires in an hour." };
+}
+
+/** Sets a new password for the person signed in through a reset link. */
+export async function updatePassword(_: FormState, form: FormData): Promise<FormState> {
+  const password = clean(form.get("password"));
+  const confirm = clean(form.get("confirm"));
+  if (password.length < 8) return { error: "Please choose a password with at least 8 characters." };
+  if (password !== confirm) return { error: "Those passwords don't match. Please type them again." };
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "This reset link has expired. Please request a new one." };
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return { error: /different from the old/i.test(error.message) ? "Please choose a password you haven't used before." : "We couldn't update your password. Please try again." };
+  redirect("/parent/dashboard?password=updated");
 }
 
 export async function signOut() {

@@ -11,8 +11,9 @@ import { Sunny } from "@/components/brand/Sunny";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default async function Dashboard({ searchParams }: { searchParams: Promise<{ added?: string; deleted?: string }> }) {
-  const { added, deleted } = await searchParams;
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ added?: string; deleted?: string; password?: string }> }) {
+  const { added, deleted, password } = await searchParams;
+  const pwNote = password === "updated" && <p role="status" className="mt-4 rounded-2xl bg-green-soft px-4 py-3 text-green-deep">Your password has been changed.</p>;
   const children = await getChildren();
 
   if (children.length === 0) {
@@ -22,6 +23,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <h1 className="mt-4 text-3xl font-black">Let's add your first child</h1>
         <p className="mt-2 text-muted">Create a profile with a nickname and a picture. You can add more children later.</p>
         <ButtonLink href="/parent/children" className="mt-6">Add a child</ButtonLink>
+        {pwNote}
         {deleted && <p role="status" className="mt-6 text-green-deep">The profile and all its progress were deleted.</p>}
       </div>
     );
@@ -43,6 +45,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <p className="mt-1 text-muted">Pick a child to start learning on this device, or see how they're getting on.</p>
       {added && <p role="status" className="mt-4 rounded-2xl bg-green-soft px-4 py-3 text-green-deep">Profile created. Tap “Start learning” when you're ready.</p>}
       {deleted && <p role="status" className="mt-4 rounded-2xl bg-green-soft px-4 py-3 text-green-deep">The profile and all its progress were deleted.</p>}
+      {pwNote}
       <ul className="mt-8 grid gap-5 md:grid-cols-2">
         {cards.map(({ c, done, rewards, practise }) => (
           <li key={c.id} className="rounded-[var(--radius-card)] bg-surface p-6 shadow-[var(--shadow-soft)]">

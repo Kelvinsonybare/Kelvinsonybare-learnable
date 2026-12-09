@@ -16,6 +16,10 @@ For testing with families, you can turn off **Authentication → Providers → E
 so new accounts can sign in straight away. Turn it back on before a public launch, and set
 **Authentication → URL Configuration → Site URL** to the deployed address.
 
+### Email before launch
+
+Supabase's built-in email sender is for testing only: it sends a few emails an hour. Before real families sign up, connect your own sender and the branded LearnAble templates. See **[docs/EMAIL-SETUP.md](docs/EMAIL-SETUP.md)**.
+
 ## Deploy to Vercel
 
 Import the repository, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and

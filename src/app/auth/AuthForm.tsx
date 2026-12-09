@@ -29,6 +29,11 @@ export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: stri
           <span>I am a parent, guardian or teacher, aged 18 or over.</span>
         </label>
       )}
+      {!signup && (
+        <p className="-mt-2 text-right text-base">
+          <Link href="/auth/forgot" className="font-semibold text-orange-deep underline underline-offset-4">Forgot password?</Link>
+        </p>
+      )}
       <FormMessage error={state.error} message={state.message} />
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Please wait…" : signup ? "Create account" : "Sign in"}
